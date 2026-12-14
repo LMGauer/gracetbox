@@ -1,0 +1,136 @@
+[build-system]
+requires = ["setuptools >= 77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+requires-python = ">= 3.10.12"
+name = "gracetbox"
+description = "Python toolbox for GRACE/GRACE-FO gravity field data processing"
+authors = [
+    {name = "Louis-Marie Gauer", email = "lmgauer@estvideo.fr"},
+    {name = "Kristel Chanard"},
+    {name = "Luce Fleitout"},
+]
+readme = {file = "README.md", content-type = "text/markdown"}
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy",
+    "numba",
+    "pandas",
+    "matplotlib",
+    "platformdirs",
+    "pyshtools",
+    "lenapy",
+    "python-dateutil",
+    "tqdm",
+    "typing_extensions",
+    "xarray >= 2025.0.0",
+]
+dynamic = ["version"]
+keywords = ["GRACE", "GRACE-FO", "gravimetry", "spherical harmonics", "geodesy", "hydrology"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Homepage = "https://github.com/LMGauer/gracetbox"
+Repository = "https://github.com/LMGauer/gracetbox"
+Issues = "https://github.com/LMGauer/gracetbox/issues"
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+dev = [
+    "pytest",
+    "ruff==0.16.6",
+]
+doc = [
+    "sphinx >=7,<10",
+    "sphinx-rtd-theme >=3,<4",
+]
+plot = [
+    "Cartopy",
+    "pygmt",
+]
+download = [
+    "podaac-data-subscriber",
+]
+mssa = [
+    "pymssa @ git+https://github.com/LMGauer/pymssa.git",
+]
+torch = [
+    "torch",
+]
+all = [
+    "Cartopy",
+    "pygmt",
+    "podaac-data-subscriber",
+    "pymssa @ git+https://github.com/LMGauer/pymssa.git",
+    "torch",
+]
+
+[tool.setuptools]
+platforms = ["Any"]
+
+[tool.setuptools.packages.find]
+include = ["gracetbox*"]
+
+[tool.setuptools.dynamic]
+version = {file = "VERSION"}
+
+[tool.setuptools.package-data]
+"gracetbox" = [
+    "correction/*.ini",
+    "processing/filter/*.ini",
+    "data/*.dat",
+    "data/*.csv",
+    "processing/filter/kernels/DDK/*.ddk",
+    "processing/filter/kernels/LE/*.csv",
+]
+
+[tool.pytest.ini_options]
+addopts = "--color=yes"
+filterwarnings = [
+    "error",
+    "ignore:numpy.ndarray size changed, may indicate binary incompatibility:RuntimeWarning",
+    "ignore:np.dot\\(\\) is faster on contiguous arrays:numba.core.errors.NumbaPerformanceWarning",
+    # pandas >= 3.1: DataFrame.join(lsuffix=..., rsuffix=...) used in tests/test_sh_conversion.py
+    "ignore:The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated",
+]
+
+[tool.ruff]
+required-version = "0.16.6"
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # Pyflakes
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "EXE",  # flake8-executable
+    "D",    # pydocstyle (NumPy convention, see below)
+]
+
+ignore = [
+    "E501",  # line too long
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

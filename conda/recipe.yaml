@@ -1,0 +1,48 @@
+# conda-forge recipe v1 (rattler-build schema, CEP-13/14). Built and tested
+# locally and in the GitHub Actions CI via `rattler-build build --recipe conda/recipe.yaml`.
+
+context:
+  version: ${{ env.get("PACKAGE_VERSION", default="0.0.0") }}
+
+package:
+  name: gracetbox
+  version: ${{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  host:
+    - python
+    - pip
+    - setuptools >=77
+  run:
+    - python >=3.10.12
+    - numpy
+    - numba
+    - pandas
+    - matplotlib
+    - platformdirs
+    - pyshtools
+    - lenapy
+    - python-dateutil
+    - tqdm
+    - typing_extensions
+    - xarray >=2025.0.0
+
+tests:
+  - python:
+      imports:
+        - gracetbox
+
+about:
+  homepage: https://github.com/LMGauer/gracetbox
+  license: GPL-3.0-or-later
+  license_file: LICENSE
+  summary: Python toolbox for GRACE/GRACE-FO gravity field data processing

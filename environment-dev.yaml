@@ -1,0 +1,41 @@
+name: gracetbox-dev
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools
+  - wheel
+
+  # Core scientific stack
+  - numpy=2.2.4
+  - numba=0.61.2
+  - pandas
+  - matplotlib
+
+  # gracetbox dependencies
+  - platformdirs
+  - pyshtools=4.13.1
+  - lenapy=0.9
+  - netcdf4=1.7.2
+  - cftime=1.6.4.post1
+  - python-dateutil
+  - tqdm
+  - typing_extensions
+  - xarray=2025.3.1
+
+  # Development
+  - pytest
+  - ruff=0.16.6
+
+  # Documentation
+  - sphinx
+  - sphinx_rtd_theme
+
+  # Install exactly one PyTorch build after creating this environment:
+  #   CPU / Raspberry Pi: python -m pip install -r requirements-torch-cpu.txt
+  #   NVIDIA CUDA:       python -m pip install -r requirements-torch-cuda.txt
+  # Do not use .[torch] when the CPU/CUDA variant must be reproducible:
+  # the extra cannot select a PyTorch package index.

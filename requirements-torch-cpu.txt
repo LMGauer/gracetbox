@@ -1,0 +1,3 @@
+# PyTorch CPU build, suitable for ARM64 Raspberry Pi and CPU-only systems.
+--index-url https://download.pytorch.org/whl/cpu
+torch

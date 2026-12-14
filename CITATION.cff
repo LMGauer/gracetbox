@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use gracetbox, please cite the article below."
+title: "gracetbox: a Python toolbox for GRACE and GRACE-FO gravity field data"
+type: software
+authors:
+  - family-names: Gauer
+    given-names: Louis-Marie
+    email: lmgauer@estvideo.fr
+    orcid: "https://orcid.org/0000-0002-2938-2933"
+  - family-names: Chanard
+    given-names: Kristel
+    affiliation: "Université Paris Cité, Institut de physique du globe de Paris, CNRS, IGN, Paris, France"
+  - family-names: Fleitout
+    given-names: Luce
+    affiliation: "Laboratoire de Géologie, École Normale Supérieure, Université PSL, CNRS, Paris, France"
+repository-code: "https://github.com/LMGauer/gracetbox"
+url: "https://lmgauer.github.io/gracetbox/"
+license: GPL-3.0-or-later
+keywords:
+  - GRACE
+  - GRACE-FO
+  - gravimetry
+  - M-SSA
+  - spherical harmonics
+preferred-citation:
+  type: article
+  title: "Data-driven gap filling and spatio-temporal filtering of the GRACE and GRACE-FO records"
+  authors:
+    - family-names: Gauer
+      given-names: Louis-Marie
+    - family-names: Chanard
+      given-names: Kristel
+    - family-names: Fleitout
+      given-names: Luce
+  journal: "Journal of Geophysical Research: Solid Earth"
+  volume: 128
+  start: e2022JB025561
+  year: 2023
+  doi: 10.1029/2022JB025561

@@ -1,0 +1,36 @@
+# Runtime environment for gracetbox.
+#
+#   conda env create -f environment.yml
+#   conda activate gracetbox
+#   python -m pip install --no-deps .
+#
+# Every dependency comes from conda-forge (lenapy and pyshtools are distributed
+# there); pip only installs gracetbox itself, without touching the dependencies.
+name: gracetbox
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python>=3.10.12
+  - pip
+  - setuptools>=77
+
+  # Core dependencies (keep in sync with pyproject.toml and conda/recipe.yaml)
+  - numpy
+  - numba
+  - pandas
+  - matplotlib
+  - platformdirs
+  - pyshtools
+  - lenapy
+  - python-dateutil
+  - tqdm
+  - typing_extensions
+  - xarray>=2025.0.0
+
+  # Optional features: uncomment what you need.
+  # - cartopy                  # map plotting (gracetbox.plot)
+  # - pygmt                    # map plotting (gracetbox.plot)
+  # - podaac-data-subscriber   # data download from PO.DAAC (gracetbox.utils)
+  # - pytorch                  # torch_cpu / torch_gpu MSSA backends
