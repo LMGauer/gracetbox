@@ -27,6 +27,13 @@ Main features:
   Monte Carlo uncertainty propagation;
 - polynomial and seasonal modelling, maps and time-series plots.
 
+If you use gracetbox, please cite Gauer, L.-M., Chanard, K., & Fleitout, L.
+(2023). Data-driven gap filling and spatio-temporal filtering of the GRACE and
+GRACE-FO records. Journal of Geophysical Research: Solid Earth, 128,
+e2022JB025561. https://doi.org/10.1029/2022JB025561, and the software:
+Gauer, L.-M., Chanard, K., & Fleitout, L. (2026). gracetbox (Version 1.0.0)
+[Software]. Zenodo. https://doi.org/10.5281/zenodo.25217300
+
 .. toctree::
    :maxdepth: 2
    :caption: User guide

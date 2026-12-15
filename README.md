@@ -1,5 +1,7 @@
 # gracetbox
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25217299.svg)](https://doi.org/10.5281/zenodo.25217299)
+
 **gracetbox** is a Python toolbox for GRACE and GRACE-FO gravity field data.
 It reads Level-2 spherical-harmonic (SH) solutions, applies the usual
 corrections and filters, converts them to equivalent water height (EWH) grids
@@ -131,6 +133,15 @@ If you use gracetbox, please cite:
 > and spatio-temporal filtering of the GRACE and GRACE-FO records. Journal of
 > Geophysical Research: Solid Earth, 128, e2022JB025561.
 > <https://doi.org/10.1029/2022JB025561>
+
+and, to refer to the software itself:
+
+> Gauer, L.-M., Chanard, K., & Fleitout, L. (2026). gracetbox (Version 1.0.0)
+> [Software]. Zenodo. <https://doi.org/10.5281/zenodo.25217300>
+
+This DOI identifies version 1.0.0; the DOI
+[10.5281/zenodo.25217299](https://doi.org/10.5281/zenodo.25217299) always
+resolves to the latest version.
 
 ## License
 
