@@ -86,13 +86,6 @@ if __name__ == "__main__":
 The heavy steps run in parallel with the `spawn` start method: protect the
 entry point of your scripts with `if __name__ == "__main__":`.
 
-For faster runs during development, use the linearised uncertainty
-propagation:
-
-```bash
-export GRACETBOX_UNCERTAINTY_METHOD=approx
-```
-
 The `examples` directory holds the complete processing chains (GSM with DDK
 or M-SSA filtering, GAB dealiasing products, data update).
 
