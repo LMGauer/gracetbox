@@ -66,8 +66,8 @@ jobs:
           conda install -y -c conda-forge rattler-build conda-index
           export PACKAGE_VERSION=$(cat VERSION)
           rattler-build build --recipe conda/recipe.yaml --output-dir "$PWD/.rattler-build-work" -c conda-forge
-          mkdir -p dist/conda
-          cp "$(find "$PWD/.rattler-build-work" -name 'gracetbox-*.conda')" dist/conda/
+          mkdir -p dist/conda/noarch
+          cp "$(find "$PWD/.rattler-build-work" -name 'gracetbox-*.conda')" dist/conda/noarch/
           conda index "$PWD/dist/conda"
 
       - name: Test the package in a clean environment
