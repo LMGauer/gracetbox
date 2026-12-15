@@ -1,0 +1,35 @@
+{
+  "upload_type": "software",
+  "title": "gracetbox: a Python toolbox for GRACE and GRACE-FO gravity field data",
+  "description": "Python toolbox for GRACE and GRACE-FO gravity field data: reading of Level-2 spherical-harmonic solutions, low-degree corrections, DDK and Lobe-Edge filtering, conversion to equivalent water height grids, data-driven gap filling and spatio-temporal filtering with multichannel singular spectrum analysis (M-SSA), as described in Gauer et al. (2023).",
+  "creators": [
+    {
+      "name": "Gauer, Louis-Marie",
+      "orcid": "0000-0002-2938-2933"
+    },
+    {
+      "name": "Chanard, Kristel",
+      "affiliation": "Université Paris Cité, Institut de physique du globe de Paris, CNRS, IGN, Paris, France"
+    },
+    {
+      "name": "Fleitout, Luce",
+      "affiliation": "Laboratoire de Géologie, École Normale Supérieure, Université PSL, CNRS, Paris, France"
+    }
+  ],
+  "license": "gpl-3.0-or-later",
+  "keywords": [
+    "GRACE",
+    "GRACE-FO",
+    "gravimetry",
+    "M-SSA",
+    "spherical harmonics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1029/2022JB025561",
+      "relation": "isDescribedBy",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ]
+}
